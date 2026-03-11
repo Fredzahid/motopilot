@@ -32,6 +32,7 @@ import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.compose.ui.zIndex
 import androidx.navigation.NavController
 import com.fred.motocontrolapp.ui.viewmodel.MainViewModel
 import kotlinx.coroutines.delay
@@ -44,7 +45,7 @@ fun AddGastoScreen(
     viewModel: MainViewModel
 ) {
     var monto by remember { mutableStateOf("") }
-    var categoria by remember { mutableStateOf("Combustible") }
+    var categoria by remember { mutableStateOf("Gasolina") }
     var showError by remember { mutableStateOf(false) }
     var isErrorActive by remember { mutableStateOf(false) }
     
@@ -77,25 +78,25 @@ fun AddGastoScreen(
     }
 
     val suggestionLabel = when (categoria) {
-        "Combustible" -> "Llenar Tanque"
-        "Comida" -> "Pagar Menú"
-        "Taller" -> "Pagar Reparación"
-        "Alquiler" -> "Pagar Diario"
+        "Gasolina" -> "Gasolina"
+        "Comida" -> "Comida"
+        "Mantenimiento" -> "Mantenimiento"
+        "Hogar" -> "Hogar"
         else -> "Gasto"
     }
     
     val suggestionIcon = when (categoria) {
-        "Combustible" -> Icons.Default.LocalGasStation
+        "Gasolina" -> Icons.Default.LocalGasStation
         "Comida" -> Icons.Default.Restaurant
-        "Taller" -> Icons.Default.Build
-        "Alquiler" -> Icons.Default.Home
+        "Mantenimiento" -> Icons.Default.Build
+        "Hogar" -> Icons.Default.Home
         else -> Icons.Default.Lightbulb
     }
 
     Scaffold(
         topBar = {
             TopAppBar(
-                title = { Text("Nuevo Gasto 📉", color = Color.White) },
+                title = { Text("Nuevo Gasto", color = Color.White) },
                 navigationIcon = {
                     IconButton(onClick = { navController.popBackStack() }) {
                         Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = null, tint = Color.White)
@@ -111,6 +112,7 @@ fun AddGastoScreen(
                 .fillMaxSize()
                 .background(gradient)
                 .padding(paddingValues)
+                .imePadding()
         ) {
             Column(
                 modifier = Modifier
@@ -118,11 +120,13 @@ fun AddGastoScreen(
                     .padding(horizontal = 24.dp),
                 horizontalAlignment = Alignment.CenterHorizontally
             ) {
-                Spacer(modifier = Modifier.weight(1f))
+                Spacer(modifier = Modifier.weight(0.3f))
 
-                // Área de Edición Manual del Monto (CENTRO)
+                // Área de Edición Manual del Monto (Movido más a la derecha para alinear visualmente)
                 Row(
-                    modifier = Modifier.padding(vertical = 12.dp),
+                    modifier = Modifier
+                        .padding(vertical = 12.dp)
+                        .offset(x = 132.dp), // Aumentado nuevamente el desplazamiento a la derecha
                     verticalAlignment = Alignment.CenterVertically,
                     horizontalArrangement = Arrangement.Center
                 ) {
@@ -178,7 +182,7 @@ fun AddGastoScreen(
                     }
                 }
 
-                Spacer(modifier = Modifier.height(48.dp)) // Espacio ajustado para coincidir con la jerarquía visual
+                Spacer(modifier = Modifier.height(32.dp))
 
                 Text(
                     "Selecciona Categoría",
@@ -194,26 +198,26 @@ fun AddGastoScreen(
                 Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
                     Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
                         CategoryButton(
-                            label = "Combustible",
+                            label = "Gasolina",
                             icon = Icons.Default.LocalGasStation,
-                            selected = categoria == "Combustible",
-                            onClick = { categoria = "Combustible" },
+                            selected = categoria == "Gasolina",
+                            onClick = { categoria = "Gasolina" },
                             modifier = Modifier.weight(1f)
                         )
                         CategoryButton(
-                            label = "Taller",
+                            label = "Mantenimiento",
                             icon = Icons.Default.Build,
-                            selected = categoria == "Taller",
-                            onClick = { categoria = "Taller" },
+                            selected = categoria == "Mantenimiento",
+                            onClick = { categoria = "Mantenimiento" },
                             modifier = Modifier.weight(1f)
                         )
                     }
                     Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
                         CategoryButton(
-                            label = "Alquiler",
+                            label = "Hogar",
                             icon = Icons.Default.Home,
-                            selected = categoria == "Alquiler",
-                            onClick = { categoria = "Alquiler" },
+                            selected = categoria == "Hogar",
+                            onClick = { categoria = "Hogar" },
                             modifier = Modifier.weight(1f)
                         )
                         CategoryButton(
@@ -226,7 +230,7 @@ fun AddGastoScreen(
                     }
                 }
 
-                Spacer(modifier = Modifier.weight(1.2f))
+                Spacer(modifier = Modifier.weight(1f))
 
                 // Botón GUARDAR
                 Button(
@@ -262,7 +266,7 @@ fun AddGastoScreen(
                     Icon(Icons.Default.Save, contentDescription = null, tint = Color.White)
                     Spacer(modifier = Modifier.width(8.dp))
                     Text(
-                        "GUARDAR GASTO 📉",
+                        "GUARDAR GASTO",
                         style = MaterialTheme.typography.titleLarge,
                         fontWeight = FontWeight.Bold
                     )
@@ -278,6 +282,7 @@ fun AddGastoScreen(
                 modifier = Modifier
                     .align(Alignment.TopCenter)
                     .padding(top = 8.dp)
+                    .zIndex(1f)
             ) {
                 Surface(
                     color = Color.Red.copy(alpha = 0.9f),

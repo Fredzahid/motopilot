@@ -12,6 +12,9 @@ interface CarreraDao {
     @Insert(onConflict = OnConflictStrategy.REPLACE)
     suspend fun insertCarrera(carrera: CarreraEntity)
 
+    @Insert(onConflict = OnConflictStrategy.IGNORE)
+    suspend fun insertCarreraSync(carrera: CarreraEntity)
+
     @Delete
     suspend fun deleteCarrera(carrera: CarreraEntity)
 }

@@ -8,11 +8,7 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
-import androidx.compose.material.icons.filled.DirectionsBike
-import androidx.compose.material.icons.filled.LocalGasStation
-import androidx.compose.material.icons.filled.Build
-import androidx.compose.material.icons.filled.Home
-import androidx.compose.material.icons.filled.Restaurant
+import androidx.compose.material.icons.filled.*
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
@@ -21,6 +17,7 @@ import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.navigation.NavController
@@ -73,7 +70,6 @@ fun HistorialScreen(
     val totalGastos = gastosFiltrados.sumOf { it.monto }
     val limpioParaCasa = totalGanado - totalGastos
 
-    // Combinar y ordenar actividades por fecha
     val actividades = (carrerasFiltradas.map { ActivityItem.Carrera(it) } + 
                       gastosFiltrados.map { ActivityItem.Gasto(it) })
                       .sortedByDescending { it.timestamp }
@@ -95,7 +91,6 @@ fun HistorialScreen(
         Box(modifier = Modifier.fillMaxSize().background(gradient).padding(paddingValues)) {
             Column(modifier = Modifier.fillMaxSize().padding(horizontal = 20.dp)) {
                 
-                // Filtros Rápidos
                 Row(
                     modifier = Modifier.fillMaxWidth().padding(vertical = 16.dp),
                     horizontalArrangement = Arrangement.spacedBy(8.dp)
@@ -121,14 +116,13 @@ fun HistorialScreen(
                     }
                 }
 
-                // Tarjetas de Resumen
                 Row(
                     modifier = Modifier.fillMaxWidth(),
                     horizontalArrangement = Arrangement.spacedBy(12.dp)
                 ) {
-                    SummaryMiniCard("Ganado", totalGanado, Color(0xFFA5D6A7), Modifier.weight(1f)) // Verde más brillante
-                    SummaryMiniCard("Inversión", totalGastos, Color(0xFFFF8A80), Modifier.weight(1f)) // Rojo más brillante
-                    SummaryMiniCard("Limpio", limpioParaCasa, Color(0xFF90CAF9), Modifier.weight(1f)) // Azul más brillante
+                    SummaryMiniCard("Ganado", totalGanado, Color(0xFFA5D6A7), Modifier.weight(1f))
+                    SummaryMiniCard("Inversión", totalGastos, Color(0xFFFF8A80), Modifier.weight(1f))
+                    SummaryMiniCard("Limpio", limpioParaCasa, Color(0xFF90CAF9), Modifier.weight(1f))
                 }
 
                 Spacer(modifier = Modifier.height(24.dp))
@@ -141,7 +135,6 @@ fun HistorialScreen(
 
                 Spacer(modifier = Modifier.height(12.dp))
 
-                // Lista de Actividades
                 LazyColumn(
                     modifier = Modifier.fillMaxSize(),
                     verticalArrangement = Arrangement.spacedBy(8.dp),
@@ -175,7 +168,8 @@ fun ActivityRow(actividad: ActivityItem) {
     val (icon, color, label, amount, time) = when (actividad) {
         is ActivityItem.Carrera -> {
             val c = actividad.carrera
-            Quint(Icons.Default.DirectionsBike, Color(0xFFA5D6A7), "Carrera", "S/ ${c.precio}", DateUtils.formatTime(c.fecha))
+            val labelCarrera = if (c.destino.isNotBlank()) c.destino else "Carrera"
+            Quint(Icons.Default.DirectionsBike, Color(0xFFA5D6A7), labelCarrera, "S/ ${c.precio}", DateUtils.formatTime(c.fecha))
         }
         is ActivityItem.Gasto -> {
             val g = actividad.gasto

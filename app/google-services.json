@@ -1,0 +1,47 @@
+{
+  "project_info": {
+    "project_number": "911274951849",
+    "project_id": "motopilot-39f77",
+    "storage_bucket": "motopilot-39f77.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:911274951849:android:880fa285e906dff918d5b8",
+        "android_client_info": {
+          "package_name": "com.fred.motocontrolapp"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "911274951849-dcb68si43ck9123nvjetijk0e01lglkd.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.fred.motocontrolapp",
+            "certificate_hash": "a1c65b375373f67725aad2c87feecca26e7ccb5d"
+          }
+        },
+        {
+          "client_id": "911274951849-pjlii7qh5iibe8skq5f4ucvud5insf0b.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDf1jJdHfqD1Vs3u2mFgQxUDE3rRzM__mk"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "911274951849-pjlii7qh5iibe8skq5f4ucvud5insf0b.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

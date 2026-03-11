@@ -12,6 +12,9 @@ interface GastoDao {
     @Insert(onConflict = OnConflictStrategy.REPLACE)
     suspend fun insertGasto(gasto: GastoEntity)
 
+    @Insert(onConflict = OnConflictStrategy.IGNORE)
+    suspend fun insertGastoSync(gasto: GastoEntity)
+
     @Delete
     suspend fun deleteGasto(gasto: GastoEntity)
 }

@@ -6,13 +6,16 @@ import androidx.room.Room
 import androidx.room.RoomDatabase
 import com.fred.motocontrolapp.data.dao.CarreraDao
 import com.fred.motocontrolapp.data.dao.GastoDao
+import com.fred.motocontrolapp.data.dao.UserDao
 import com.fred.motocontrolapp.data.entity.CarreraEntity
 import com.fred.motocontrolapp.data.entity.GastoEntity
+import com.fred.motocontrolapp.data.entity.UserEntity
 
-@Database(entities = [CarreraEntity::class, GastoEntity::class], version = 2, exportSchema = false)
+@Database(entities = [CarreraEntity::class, GastoEntity::class, UserEntity::class], version = 5, exportSchema = false)
 abstract class AppDatabase : RoomDatabase() {
     abstract fun carreraDao(): CarreraDao
     abstract fun gastoDao(): GastoDao
+    abstract fun userDao(): UserDao
 
     companion object {
         @Volatile
