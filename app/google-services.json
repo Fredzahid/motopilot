@@ -14,6 +14,14 @@
       },
       "oauth_client": [
         {
+          "client_id": "911274951849-4jjqm37n17npvj918lrjc60se5cgtuaf.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.fred.motocontrolapp",
+            "certificate_hash": "92662463139e287ee9b208692b6502b80def9a76"
+          }
+        },
+        {
           "client_id": "911274951849-dcb68si43ck9123nvjetijk0e01lglkd.apps.googleusercontent.com",
           "client_type": 1,
           "android_info": {
